@@ -16,7 +16,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0514 70%, #000 100%);
+    background: #07020f;
     overflow: hidden;
     font-family: 'Orbitron', sans-serif;
     color: #e0f7ff;
@@ -24,47 +24,58 @@
     touch-action: manipulation;
   }
 
-  body::before {
-    content: '';
+  .hex-bg {
     position: absolute;
     inset: 0;
+    background-color: #0a0518;
     background-image: 
-      linear-gradient(30deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
-      linear-gradient(150deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
-      linear-gradient(30deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
-      linear-gradient(150deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
-      linear-gradient(60deg, #00f0ff08 25%, transparent 25.5%, transparent 75%, #00f0ff08 75%, #00f0ff08),
-      linear-gradient(60deg, #00f0ff08 25%, transparent 25.5%, transparent 75%, #00f0ff08 75%, #00f0ff08);
-    background-size: 40px 70px;
-    background-position: 0 0, 0 0, 20px 35px, 20px 35px, 0 0, 20px 35px;
-    opacity: 0.4;
+      linear-gradient(30deg, #ff00aa15 12%, transparent 12.5%, transparent 87%, #ff00aa15 87.5%, #ff00aa15),
+      linear-gradient(150deg, #ff00aa15 12%, transparent 12.5%, transparent 87%, #ff00aa15 87.5%, #ff00aa15),
+      linear-gradient(30deg, #00f0ff10 12%, transparent 12.5%, transparent 87%, #00f0ff10 87.5%, #00f0ff10),
+      linear-gradient(150deg, #00f0ff10 12%, transparent 12.5%, transparent 87%, #00f0ff10 87.5%, #00f0ff10);
+    background-size: 50px 87px;
+    background-position: 0 0, 0 0, 25px 43.5px, 25px 43.5px;
+    opacity: 0.7;
     pointer-events: none;
+    z-index: 0;
+  }
+
+  .center-glow {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff00aa18 0%, #00f0ff10 40%, transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: 1;
   }
 
   .title {
     position: absolute;
-    top: 24px;
+    top: 22px;
     font-size: 1rem;
     letter-spacing: 5px;
     text-transform: uppercase;
     color: #00f0ff;
-    text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff88;
+    text-shadow: 0 0 12px #00f0ff, 0 0 25px #00f0ff66;
     z-index: 10;
   }
 
   .subtitle {
     position: absolute;
-    top: 50px;
+    top: 48px;
     font-size: 0.65rem;
     letter-spacing: 3px;
     color: #ff00aa;
-    opacity: 0.8;
+    opacity: 0.85;
+    z-index: 10;
   }
 
   .card-container {
-    perspective: 1200px;
-    width: min(300px, 80vw);
-    height: min(424px, 113vw);
+    perspective: 1400px;
+    width: min(300px, 82vw);
+    height: min(424px, 116vw);
     cursor: pointer;
     z-index: 5;
     -webkit-user-select: none;
@@ -76,8 +87,8 @@
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.85s cubic-bezier(0.4, 0.2, 0.2, 1);
-    border-radius: 12px;
+    transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+    border-radius: 14px;
     -webkit-transform-style: preserve-3d;
   }
 
@@ -92,17 +103,22 @@
     height: 100%;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 
+  }
+
+  .card-face {
+    box-shadow:
       0 0 0 2px #00f0ff,
-      0 0 20px #00f0ff66,
-      0 0 40px #ff00aa44,
-      0 15px 40px rgba(0,0,0,0.6);
+      0 0 8px #00f0ff,
+      0 0 18px #00f0ffaa,
+      0 0 35px #ff00aa66,
+      0 0 55px #ff00aa33,
+      0 20px 50px rgba(0,0,0,0.7);
   }
 
   .card-back {
-    background: linear-gradient(145deg, #0d0221, #1a0533);
+    background: linear-gradient(160deg, #0d0221 0%, #1a0533 50%, #0d0221 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -113,32 +129,37 @@
   .card-back::before {
     content: '';
     position: absolute;
-    inset: 8px;
-    border: 1px solid #ff00aa88;
-    border-radius: 8px;
+    inset: 10px;
+    border: 1px solid #ff00aa99;
+    border-radius: 10px;
     pointer-events: none;
+    box-shadow: inset 0 0 15px #ff00aa33;
   }
 
   .card-back-pattern {
-    width: 80%;
-    height: 70%;
+    width: 78%;
+    height: 68%;
     background: 
-      repeating-linear-gradient(0deg, transparent, transparent 8px, #00f0ff15 8px, #00f0ff15 9px),
-      repeating-linear-gradient(90deg, transparent, transparent 8px, #ff00aa15 8px, #ff00aa15 9px);
-    border: 1px solid #00f0ff44;
+      repeating-linear-gradient(0deg, transparent, transparent 9px, #00f0ff18 9px, #00f0ff18 10px),
+      repeating-linear-gradient(90deg, transparent, transparent 9px, #ff00aa18 9px, #ff00aa18 10px);
+    border: 1px solid #00f0ff55;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
+    box-shadow: 0 0 20px #00f0ff22;
   }
 
   .card-back-pattern::after {
     content: 'XVI';
-    font-size: clamp(2.5rem, 10vw, 3.5rem);
+    font-size: clamp(2.6rem, 11vw, 3.6rem);
     font-weight: 700;
     color: #00f0ff;
-    text-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00aa;
-    opacity: 0.9;
+    text-shadow: 
+      0 0 10px #00f0ff,
+      0 0 25px #00f0ff,
+      0 0 40px #ff00aa;
+    opacity: 0.95;
   }
 
   .card-back-label {
@@ -147,6 +168,7 @@
     letter-spacing: 4px;
     color: #ff00aa;
     text-transform: uppercase;
+    text-shadow: 0 0 8px #ff00aa88;
   }
 
   .card-front {
@@ -165,61 +187,49 @@
 
   .hint {
     position: absolute;
-    bottom: 36px;
+    bottom: 32px;
     font-family: 'Share Tech Mono', monospace;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: #00f0ff99;
     letter-spacing: 2px;
-    animation: pulse 2s ease-in-out infinite;
+    animation: pulse 2.2s ease-in-out infinite;
     z-index: 10;
   }
 
   .flip-btn {
     position: absolute;
-    bottom: 70px;
-    padding: 10px 28px;
-    background: linear-gradient(135deg, #00f0ff22, #ff00aa22);
-    border: 1px solid #00f0ff88;
+    bottom: 64px;
+    padding: 11px 30px;
+    background: linear-gradient(135deg, #00f0ff25, #ff00aa25);
+    border: 1px solid #00f0ff99;
     border-radius: 30px;
     color: #00f0ff;
     font-family: 'Orbitron', sans-serif;
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     letter-spacing: 2px;
     cursor: pointer;
     z-index: 10;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     transition: all 0.25s ease;
+    box-shadow: 0 0 15px #00f0ff33;
   }
 
   .flip-btn:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
     background: linear-gradient(135deg, #00f0ff44, #ff00aa44);
+    box-shadow: 0 0 25px #00f0ff66;
   }
 
   @keyframes pulse {
-    0%, 100% { opacity: 0.5; }
+    0%, 100% { opacity: 0.45; }
     50% { opacity: 1; }
   }
-
-  .glow-orb {
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #ff00aa22 0%, transparent 70%);
-    filter: blur(40px);
-    pointer-events: none;
-    z-index: 1;
-  }
-
-  .glow-orb.top { top: -80px; left: 50%; transform: translateX(-50%); }
-  .glow-orb.bottom { bottom: -80px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, #00f0ff22 0%, transparent 70%); }
 </style>
 </head>
 <body>
-  <div class="glow-orb top"></div>
-  <div class="glow-orb bottom"></div>
+  <div class="hex-bg"></div>
+  <div class="center-glow"></div>
 
   <div class="title">Cyberpunk Tarot</div>
   <div class="subtitle">Interactive Demo</div>
@@ -248,16 +258,14 @@
       card.classList.toggle('flipped');
     }
 
-    // Click (desktop)
     container.addEventListener('click', flip);
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
       flip();
     });
 
-    // Touch (iPhone / mobile) - more reliable
     let touchStarted = false;
-    container.addEventListener('touchstart', function(e) {
+    container.addEventListener('touchstart', function() {
       touchStarted = true;
     }, {passive: true});
 
