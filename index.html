@@ -1,1 +1,208 @@
-placeholder
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XVI — The Tower | Cyberpunk Tarot Demo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #1a0a2e 0%, #0a0514 70%, #000 100%);
+    overflow: hidden;
+    font-family: 'Orbitron', sans-serif;
+    color: #e0f7ff;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(30deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
+      linear-gradient(150deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
+      linear-gradient(30deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
+      linear-gradient(150deg, #ff00aa11 12%, transparent 12.5%, transparent 87%, #ff00aa11 87.5%, #ff00aa11),
+      linear-gradient(60deg, #00f0ff08 25%, transparent 25.5%, transparent 75%, #00f0ff08 75%, #00f0ff08),
+      linear-gradient(60deg, #00f0ff08 25%, transparent 25.5%, transparent 75%, #00f0ff08 75%, #00f0ff08);
+    background-size: 40px 70px;
+    background-position: 0 0, 0 0, 20px 35px, 20px 35px, 0 0, 20px 35px;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .title {
+    position: absolute;
+    top: 30px;
+    font-size: 1.1rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #00f0ff;
+    text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff88;
+    z-index: 10;
+  }
+
+  .subtitle {
+    position: absolute;
+    top: 58px;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    color: #ff00aa;
+    opacity: 0.8;
+  }
+
+  .card-container {
+    perspective: 1200px;
+    width: 300px;
+    height: 424px;
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  .card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+    border-radius: 12px;
+  }
+
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 
+      0 0 0 2px #00f0ff,
+      0 0 20px #00f0ff66,
+      0 0 40px #ff00aa44,
+      0 15px 40px rgba(0,0,0,0.6);
+  }
+
+  .card-back {
+    background: linear-gradient(145deg, #0d0221, #1a0533);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #00f0ff;
+  }
+
+  .card-back::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid #ff00aa88;
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  .card-back-pattern {
+    width: 80%;
+    height: 70%;
+    background: 
+      repeating-linear-gradient(0deg, transparent, transparent 8px, #00f0ff15 8px, #00f0ff15 9px),
+      repeating-linear-gradient(90deg, transparent, transparent 8px, #ff00aa15 8px, #ff00aa15 9px);
+    border: 1px solid #00f0ff44;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .card-back-pattern::after {
+    content: 'XVI';
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #00f0ff;
+    text-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00aa;
+    opacity: 0.9;
+  }
+
+  .card-back-label {
+    margin-top: 20px;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: #ff00aa;
+    text-transform: uppercase;
+  }
+
+  .card-front {
+    transform: rotateY(180deg);
+    background: #000;
+  }
+
+  .card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 40px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: #00f0ff99;
+    letter-spacing: 2px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .glow-orb {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ff00aa22 0%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .glow-orb.top { top: -100px; left: 50%; transform: translateX(-50%); }
+  .glow-orb.bottom { bottom: -100px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, #00f0ff22 0%, transparent 70%); }
+</style>
+</head>
+<body>
+  <div class="glow-orb top"></div>
+  <div class="glow-orb bottom"></div>
+
+  <div class="title">Cyberpunk Tarot</div>
+  <div class="subtitle">Interactive Demo</div>
+
+  <div class="card-container" onclick="this.querySelector('.card').classList.toggle('flipped')">
+    <div class="card">
+      <div class="card-face card-back">
+        <div class="card-back-pattern"></div>
+        <div class="card-back-label">The Tower</div>
+      </div>
+      <div class="card-face card-front">
+        <img src="tower-card.jpg" alt="XVI The Tower">
+      </div>
+    </div>
+  </div>
+
+  <div class="hint">CLICK TO FLIP</div>
+</body>
+</html>
