@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>XVI — The Tower | Cyberpunk Tarot Demo</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap');
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
   body {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -20,6 +21,7 @@
     font-family: 'Orbitron', sans-serif;
     color: #e0f7ff;
     position: relative;
+    touch-action: manipulation;
   }
 
   body::before {
@@ -41,9 +43,9 @@
 
   .title {
     position: absolute;
-    top: 30px;
-    font-size: 1.1rem;
-    letter-spacing: 6px;
+    top: 24px;
+    font-size: 1rem;
+    letter-spacing: 5px;
     text-transform: uppercase;
     color: #00f0ff;
     text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff88;
@@ -52,8 +54,8 @@
 
   .subtitle {
     position: absolute;
-    top: 58px;
-    font-size: 0.7rem;
+    top: 50px;
+    font-size: 0.65rem;
     letter-spacing: 3px;
     color: #ff00aa;
     opacity: 0.8;
@@ -61,10 +63,12 @@
 
   .card-container {
     perspective: 1200px;
-    width: 300px;
-    height: 424px;
+    width: min(300px, 80vw);
+    height: min(424px, 113vw);
     cursor: pointer;
     z-index: 5;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   .card {
@@ -72,12 +76,14 @@
     height: 100%;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transition: transform 0.85s cubic-bezier(0.4, 0.2, 0.2, 1);
     border-radius: 12px;
+    -webkit-transform-style: preserve-3d;
   }
 
   .card.flipped {
     transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
   }
 
   .card-face {
@@ -85,6 +91,7 @@
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 
@@ -127,7 +134,7 @@
 
   .card-back-pattern::after {
     content: 'XVI';
-    font-size: 3.5rem;
+    font-size: clamp(2.5rem, 10vw, 3.5rem);
     font-weight: 700;
     color: #00f0ff;
     text-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00aa;
@@ -135,8 +142,8 @@
   }
 
   .card-back-label {
-    margin-top: 20px;
-    font-size: 0.65rem;
+    margin-top: 18px;
+    font-size: 0.6rem;
     letter-spacing: 4px;
     color: #ff00aa;
     text-transform: uppercase;
@@ -144,6 +151,7 @@
 
   .card-front {
     transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
     background: #000;
   }
 
@@ -152,16 +160,41 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    pointer-events: none;
   }
 
   .hint {
     position: absolute;
-    bottom: 40px;
+    bottom: 36px;
     font-family: 'Share Tech Mono', monospace;
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: #00f0ff99;
     letter-spacing: 2px;
     animation: pulse 2s ease-in-out infinite;
+    z-index: 10;
+  }
+
+  .flip-btn {
+    position: absolute;
+    bottom: 70px;
+    padding: 10px 28px;
+    background: linear-gradient(135deg, #00f0ff22, #ff00aa22);
+    border: 1px solid #00f0ff88;
+    border-radius: 30px;
+    color: #00f0ff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: all 0.25s ease;
+  }
+
+  .flip-btn:active {
+    transform: scale(0.95);
+    background: linear-gradient(135deg, #00f0ff44, #ff00aa44);
   }
 
   @keyframes pulse {
@@ -171,8 +204,8 @@
 
   .glow-orb {
     position: absolute;
-    width: 300px;
-    height: 300px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
     background: radial-gradient(circle, #ff00aa22 0%, transparent 70%);
     filter: blur(40px);
@@ -180,8 +213,8 @@
     z-index: 1;
   }
 
-  .glow-orb.top { top: -100px; left: 50%; transform: translateX(-50%); }
-  .glow-orb.bottom { bottom: -100px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, #00f0ff22 0%, transparent 70%); }
+  .glow-orb.top { top: -80px; left: 50%; transform: translateX(-50%); }
+  .glow-orb.bottom { bottom: -80px; left: 50%; transform: translateX(-50%); background: radial-gradient(circle, #00f0ff22 0%, transparent 70%); }
 </style>
 </head>
 <body>
@@ -191,8 +224,8 @@
   <div class="title">Cyberpunk Tarot</div>
   <div class="subtitle">Interactive Demo</div>
 
-  <div class="card-container" onclick="this.querySelector('.card').classList.toggle('flipped')">
-    <div class="card">
+  <div class="card-container" id="cardContainer">
+    <div class="card" id="card">
       <div class="card-face card-back">
         <div class="card-back-pattern"></div>
         <div class="card-back-label">The Tower</div>
@@ -203,6 +236,44 @@
     </div>
   </div>
 
-  <div class="hint">CLICK TO FLIP</div>
+  <button class="flip-btn" id="flipBtn">FLIP CARD</button>
+  <div class="hint">TAP THE CARD OR THE BUTTON</div>
+
+  <script>
+    const card = document.getElementById('card');
+    const container = document.getElementById('cardContainer');
+    const btn = document.getElementById('flipBtn');
+
+    function flip() {
+      card.classList.toggle('flipped');
+    }
+
+    // Click (desktop)
+    container.addEventListener('click', flip);
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      flip();
+    });
+
+    // Touch (iPhone / mobile) - more reliable
+    let touchStarted = false;
+    container.addEventListener('touchstart', function(e) {
+      touchStarted = true;
+    }, {passive: true});
+
+    container.addEventListener('touchend', function(e) {
+      if (touchStarted) {
+        e.preventDefault();
+        flip();
+        touchStarted = false;
+      }
+    }, {passive: false});
+
+    btn.addEventListener('touchend', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      flip();
+    }, {passive: false});
+  </script>
 </body>
 </html>
